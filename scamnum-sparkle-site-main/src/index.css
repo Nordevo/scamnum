@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 20% 97%;
+    --foreground: 15 15% 12%;
+
+    --card: 30 15% 95%;
+    --card-foreground: 15 15% 12%;
+
+    --popover: 30 20% 97%;
+    --popover-foreground: 15 15% 12%;
+
+    --primary: 15 12% 18%;
+    --primary-foreground: 30 20% 97%;
+
+    --secondary: 25 18% 90%;
+    --secondary-foreground: 15 15% 12%;
+
+    --muted: 25 15% 92%;
+    --muted-foreground: 15 10% 45%;
+
+    --accent: 0 72% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 25 15% 85%;
+    --input: 25 15% 85%;
+    --ring: 0 72% 45%;
+
+    --radius: 0.5rem;
+
+    /* Custom tokens */
+    --warm-white: 30 20% 97%;
+    --warm-cream: 28 25% 94%;
+    --charcoal: 15 12% 18%;
+    --charcoal-light: 15 10% 28%;
+    --red: 0 72% 45%;
+    --red-light: 0 65% 55%;
+    --red-dark: 0 75% 35%;
+    --red-deep: 0 80% 28%;
+
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+
+    --shadow-soft: 0 4px 20px -4px hsl(15 15% 12% / 0.08);
+    --shadow-medium: 0 8px 30px -6px hsl(15 15% 12% / 0.12);
+    --shadow-accent: 0 4px 20px -4px hsl(0 72% 45% / 0.25);
+  }
+
+  .dark {
+    --background: 30 10% 10%;
+    --foreground: 40 30% 95%;
+
+    --card: 30 10% 12%;
+    --card-foreground: 40 30% 95%;
+
+    --popover: 30 10% 12%;
+    --popover-foreground: 40 30% 95%;
+
+    --primary: 40 30% 95%;
+    --primary-foreground: 30 10% 10%;
+
+    --secondary: 30 8% 18%;
+    --secondary-foreground: 40 30% 95%;
+
+    --muted: 30 8% 18%;
+    --muted-foreground: 35 15% 60%;
+
+    --accent: 38 60% 50%;
+    --accent-foreground: 30 10% 10%;
+
+    --border: 30 8% 20%;
+    --input: 30 8% 20%;
+    --ring: 38 60% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply px-6 py-16 md:px-8 md:py-24 lg:px-12 lg:py-32;
+  }
+
+  .container-narrow {
+    @apply max-w-6xl mx-auto;
+  }
+
+  .heading-display {
+    font-family: var(--font-display);
+    @apply text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight leading-tight;
+  }
+
+  .heading-section {
+    font-family: var(--font-display);
+    @apply text-3xl md:text-4xl font-semibold tracking-tight;
+  }
+
+  .text-body {
+    @apply text-base md:text-lg leading-relaxed;
+  }
+
+  .gold-gradient {
+    background: linear-gradient(135deg, hsl(var(--red-dark)) 0%, hsl(var(--red)) 100%);
+  }
+
+  .gold-text {
+    background: linear-gradient(135deg, hsl(var(--red-deep)) 0%, hsl(var(--red)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .accent-gradient {
+    background: linear-gradient(135deg, hsl(var(--red-dark)) 0%, hsl(var(--red-light)) 100%);
+  }
+}
+
+@layer utilities {
+  .animate-fade-up {
+    animation: fadeUp 0.6s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+}
